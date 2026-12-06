@@ -22,6 +22,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         model.onCustomHost = { [weak self] in self?.customHost() }
         Clipboard.sweepTemp()
+        // There is no Dock icon or window, so show the tray once to make it obvious where the app lives.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { self.notch.open(makeKey: false, hold: 4) }
+    }
+
+    /// Opening the app again (Finder, Launchpad, Spotlight) while it runs: show the tray.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        notch.open(makeKey: true, hold: 4)
+        return false
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) { populate(menu) }

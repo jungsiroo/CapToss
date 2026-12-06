@@ -203,14 +203,17 @@ final class NotchController {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.09, execute: work)
     }
 
-    func open(makeKey: Bool) {
+    /// `hold`: keep the tray open this long even if the pointer is elsewhere (used when the
+    /// app is launched or re-opened from Finder, where there is no hover to keep it open).
+    func open(makeKey: Bool, hold: TimeInterval = 0) {
         peekWork?.cancel()
         tray.ignoresMouseEvents = false
         if model.phase == .open {
             if makeKey { tray.makeKey() }
+            outsideTicks = min(outsideTicks, -Int(hold / 0.08))
             return
         }
-        outsideTicks = 0
+        outsideTicks = -Int(hold / 0.08)
         model.refresh()
         if makeKey { tray.makeKeyAndOrderFront(nil) } else { tray.orderFrontRegardless() }
         // Next tick, so SwiftUI animates from the notch-sized state it has just rendered.
