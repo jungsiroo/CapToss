@@ -2,6 +2,8 @@
 
 # CapToss
 
+**English** | [한국어](README.ko.md)
+
 Toss screenshots and files from your Mac's notch straight to an SSH host.
 
 When you work in a remote shell (for example Claude Code over SSH), a screenshot taken on your laptop can't be pasted into the remote session. CapToss fixes that: hover the notch, paste or drop, and the file is uploaded and its **remote path is put on your clipboard**, ready to paste into the terminal.
@@ -30,7 +32,8 @@ CapToss shells out to the system `ssh`, so anything in `~/.ssh/config` applies: 
 Only the Xcode Command Line Tools are needed.
 
 ```sh
-scripts/build-app.sh --run     # builds build/CapToss.app (ad-hoc signed) and launches it
+scripts/build-app.sh --run       # builds build/CapToss.app (ad-hoc signed) and launches it
+scripts/build-app.sh --install   # same, but installs to /Applications
 ```
 
 ### Release builds and Gatekeeper

@@ -3,6 +3,7 @@
 #
 #   scripts/build-app.sh            build (ad-hoc signed)
 #   scripts/build-app.sh --run      build and (re)launch
+#   scripts/build-app.sh --install  build, copy to /Applications and launch
 #   scripts/build-app.sh --zip      build and write build/CapToss.zip for a release
 #
 # For a release that opens without Gatekeeper warnings, sign with a Developer ID
@@ -31,6 +32,13 @@ case "${1:-}" in
   --run)
     pkill -x CapToss 2>/dev/null || true
     open "$APP"
+    ;;
+  --install)
+    pkill -x CapToss 2>/dev/null || true
+    rm -rf /Applications/CapToss.app
+    ditto "$APP" /Applications/CapToss.app
+    open /Applications/CapToss.app
+    echo "installed /Applications/CapToss.app"
     ;;
   --zip)
     ZIP=build/CapToss.zip
