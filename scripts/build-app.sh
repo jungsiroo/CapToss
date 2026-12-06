@@ -13,11 +13,17 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-swift build -c release
+# Universal binary: build each architecture, then merge. (Building per-arch
+# works with just the Command Line Tools; SwiftPM's one-step multi-arch build needs Xcode.)
+swift build -c release --arch arm64
+swift build -c release --arch x86_64
 APP=build/CapToss.app
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp .build/release/CapToss "$APP/Contents/MacOS/CapToss"
+lipo -create \
+  .build/arm64-apple-macosx/release/CapToss \
+  .build/x86_64-apple-macosx/release/CapToss \
+  -output "$APP/Contents/MacOS/CapToss"
 cp Info.plist "$APP/Contents/Info.plist"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 
